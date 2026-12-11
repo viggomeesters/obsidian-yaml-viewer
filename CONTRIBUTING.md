@@ -5,17 +5,17 @@ Thanks for considering a contribution.
 ## Development setup
 
 ```bash
-npm install
+npm ci
 ./scripts/check.sh
 ```
 
-`./scripts/check.sh` is the one local check: manifest and version rules, a clean `npm ci`, build, Obsidian lint, bundle and privacy scans, and the type check. Run it once per clone to make it the pre-push hook:
+`./scripts/check.sh` is the one local check: manifest and version rules, a clean `npm ci`, build, Obsidian lint, bundle and privacy scans, and the type check. It needs Node with npm and `jq`, and checks the working tree, so commit or stash first. Enable the pre-push hook once per clone:
 
 ```bash
 git config core.hooksPath .githooks
 ```
 
-Before a release, `./scripts/check.sh --release` also checks the GitHub release for the current version.
+After publishing a release, `./scripts/check.sh --release` (needs `gh`) verifies it: tag without `v`, not a draft, the assets and the manifest version.
 
 For manual testing, copy or symlink this repository into an Obsidian vault:
 

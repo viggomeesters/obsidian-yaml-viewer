@@ -7,7 +7,7 @@
 # Usage: scripts/check-obsidian.sh [--dir PLUGIN_DIR] [--release]
 #   --dir DIR   folder with the plugin's package.json and manifest.json
 #               (default: the repository root, else plugin/)
-#   --release   also check the published GitHub release for the manifest version
+#   --release   after publishing: also check the GitHub release for the manifest version
 #
 # Every FAIL is a reason the community review or a user install has rejected a
 # plugin before; WARN lines are printed but do not fail.
@@ -101,6 +101,9 @@ jq -e '.scripts.lint' "$pkg" >/dev/null || fail "$pkg has no lint script"
 step "Build"
 (cd "$dir" && npm run build)
 [ -f "$dir/main.js" ] || fail "build produced no $dir/main.js"
+if git ls-files --error-unmatch "$dir/main.js" >/dev/null 2>&1; then
+	git diff --quiet -- "$dir/main.js" || fail "committed $dir/main.js is out of date; run npm run build and commit it"
+fi
 
 if jq -e '.scripts.test' "$pkg" >/dev/null; then
 	step "Tests"
@@ -144,7 +147,7 @@ fi
 
 step "Privacy"
 set +e
-git grep -nIF "$HOME/" -- .
+git grep -nIF "${HOME:?HOME must be set}/" -- .
 status=$?
 set -e
 case $status in
