@@ -6,9 +6,16 @@ Thanks for considering a contribution.
 
 ```bash
 npm install
-npm run build
-npx tsc --noEmit
+./scripts/check.sh
 ```
+
+`./scripts/check.sh` is the one local check: manifest and version rules, a clean `npm ci`, build, Obsidian lint, bundle and privacy scans, and the type check. Run it once per clone to make it the pre-push hook:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Before a release, `./scripts/check.sh --release` also checks the GitHub release for the current version.
 
 For manual testing, copy or symlink this repository into an Obsidian vault:
 
@@ -33,4 +40,4 @@ Please include:
 - what changed
 - why it changed
 - screenshots for visible UI changes
-- validation output for `npm run build` and `npx tsc --noEmit`
+- the result of `./scripts/check.sh`
