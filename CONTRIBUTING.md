@@ -32,6 +32,7 @@ Reload Obsidian and enable **YAML Viewer** in **Settings -> Community plugins**.
 - Avoid editor-level dependencies unless they are clearly needed.
 - Prefer Obsidian-native DOM APIs and small, focused changes.
 - Preserve comments and surface parser errors clearly.
+- The `yaml` package stays bundled. The viewer reads its document tree: comments, aliases, several documents in one file, and parse errors and warnings per document. Obsidian's `parseYaml` returns plain values without any of these, so it cannot replace the package. The shared check warns about the bundled package on every run; cite this reason in the pull request or release report.
 
 ## Pull requests
 
