@@ -4,14 +4,15 @@
   --yaml-viewer-border: var(--background-modifier-border);
   --yaml-viewer-muted: var(--text-muted);
   --yaml-viewer-code: var(--font-monospace);
-  --yaml-viewer-key: #ff4f9a;
-  --yaml-viewer-string: #e6d85c;
-  --yaml-viewer-number: #59c8ff;
-  --yaml-viewer-boolean: #ffad4d;
-  --yaml-viewer-null: #9a8cff;
-  --yaml-viewer-comment: #7f7a66;
-  --yaml-viewer-map: #39d98a;
-  --yaml-viewer-seq: #64b5f6;
+  /* Syntax colours come from the theme, like code blocks. */
+  --yaml-viewer-key: var(--code-property);
+  --yaml-viewer-string: var(--code-string);
+  --yaml-viewer-number: var(--code-value);
+  --yaml-viewer-boolean: var(--code-keyword);
+  --yaml-viewer-null: var(--code-important);
+  --yaml-viewer-comment: var(--code-comment);
+  --yaml-viewer-map: var(--code-function);
+  --yaml-viewer-seq: var(--code-tag);
   padding: 16px 18px 32px;
 }
 
