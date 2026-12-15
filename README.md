@@ -89,6 +89,10 @@ Obsidian installs community plugin files from GitHub releases. For each release:
 
 The release workflow in `.github/workflows/release.yml` can publish those assets after the version has been updated and committed.
 
+## Parser dependency
+
+YAML Viewer bundles the [yaml](https://eemeli.org/yaml/) package instead of Obsidian's built-in `parseYaml`. The viewer needs things `parseYaml` does not give: several documents in one file, comments in the tree, alias nodes shown as `*name` instead of resolved, duplicate keys, and reading on past an error with its line and column. That makes `main.js` larger (about 107 kB), so the shared check's note about a bundled YAML parser is expected here.
+
 ## Community directory
 
 YAML Viewer is listed in the [Obsidian Community directory](https://community.obsidian.md/plugins/yaml-viewer).
